@@ -1,0 +1,70 @@
+GESTOR DE INFORMES MENSUALES — App portable (100% en el navegador)
+===================================================================
+
+QUÉ ES
+------
+Una aplicación de una sola carpeta, sin servidor ni base de datos. Todo
+se ejecuta dentro del navegador y los datos (clientes, proyectos y la
+sesión de Google) se guardan localmente en el propio navegador
+(localStorage). Genera informes mensuales en Word (.docx) y PDF a partir
+de los eventos de tu Google Calendar filtrados por color.
+
+CONTENIDO
+---------
+  index.html      -> página principal (ábrela para usar la app)
+  styles.css      -> estilos
+  js/data.js      -> configuración, colores y almacenamiento local
+  js/auth.js      -> conexión con Google (OAuth en el navegador)
+  js/admin.js     -> panel de administración (clientes/proyectos)
+  js/reports.js   -> lectura de Calendar y redacción de actividades
+  js/exporters.js -> exportación a Word y PDF
+  js/app.js       -> orquestación (pestañas, modales, botones)
+
+CÓMO USARLA
+-----------
+La conexión con Google (login) NO funciona abriendo el archivo con doble
+clic (file://). Google bloquea ese origen. Tienes dos opciones:
+
+  OPCIÓN A — Servirla localmente (recomendado):
+    1) Abre una terminal dentro de esta carpeta.
+    2) Ejecuta un servidor estático, por ejemplo:
+         python3 -m http.server 5500
+    3) Abre en el navegador:  http://localhost:5500/
+
+  OPCIÓN B — Súbela a cualquier hosting estático
+    (Netlify, Vercel, GitHub Pages, tu propio dominio, etc.).
+
+AUTORIZAR EL ORIGEN EN GOOGLE (IMPORTANTE)
+------------------------------------------
+Para que funcione el botón "Conectar Google Calendar", el ORIGEN desde el
+que abres la app (p. ej. http://localhost:5500 o https://tu-dominio.com)
+debe estar añadido en tu proyecto de Google Cloud:
+
+  1) Entra en https://console.cloud.google.com/apis/credentials
+  2) Abre el "ID de cliente de OAuth 2.0" que estás usando.
+  3) En "Orígenes de JavaScript autorizados" añade el origen exacto
+     (sin barra final), por ejemplo:  http://localhost:5500
+  4) Guarda y espera unos minutos.
+
+CLIENT ID configurado en la app:
+  188086254907-um4ib620jlqspbkbirl70goaf16o6a9v.apps.googleusercontent.com
+(Si quieres usar otro, cámbialo en js/data.js -> GOOGLE_CLIENT_ID)
+
+FLUJO DE TRABAJO
+----------------
+  1) Pestaña "Conexión": pulsa "Conectar Google Calendar" y autoriza.
+  2) Pestaña "Administración": crea clientes y proyectos. Para cada
+     proyecto define el CÓDIGO, el COLOR de Google Calendar y los
+     responsables (Proveedor, Líder, Sponsor, Project Manager, Product
+     Owner). Pulsa Guardar.
+  3) Pestaña "Informes": elige mes y año, pulsa "Generar borrador" en el
+     proyecto. La app lee los eventos de ese mes con el color asignado,
+     los agrupa por semana y redacta las actividades. Revisa/edita el
+     borrador y exporta a Word o PDF.
+
+NOTA SOBRE LA "IA" DE REDACCIÓN
+-------------------------------
+La redacción de las actividades se realiza con un redactor inteligente
+INTEGRADO (basado en reglas, en español) que se ejecuta en el navegador.
+Así la app se mantiene 100% portable, sin claves ni servidores externos.
+Siempre puedes editar el texto antes de exportar.
